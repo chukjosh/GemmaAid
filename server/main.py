@@ -20,13 +20,18 @@ Then open http://<this-machine-ip>:8000 on any device on the same network
 import re
 from pathlib import Path
 
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
+
 import ollama
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-MODEL_NAME = "gemma3:1b"
+MODEL_NAME = "gemma4:e2b-it-qat"
 
 SYSTEM_PROMPT = """You are GemmaAid, a first-aid and general health information
 assistant designed to run fully offline for communities with limited or no
